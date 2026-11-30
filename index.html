@@ -2,12 +2,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mumbai Data Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mumbai Water Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f6fb;
+  color: #19324b;
+}
+header {
+  background: linear-gradient(120deg,#075985,#0284c7);
+  color: white;
+  padding: 28px 6%;
+}
+header h1 { margin: 0 0 10px; }
+header p { margin: 0; opacity: .9; }
+main { max-width: 1150px; margin: auto; padding: 25px 18px; }
+.notice {
+  background: #fff4d6;
+  color: #805b00;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 16px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #17324b12;
+}
+.card p { color: #65798d; margin: 0 0 12px; }
+.number { font-size: 30px; font-weight: bold; color: #0284c7; }
+.unit { font-size: 12px; color: #718096; }
+section { margin-top: 28px; }
+h2 { font-size: 20px; }
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #17324b12;
+}
+.chart {
+  height: 210px;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: 12px;
+  border-bottom: 1px solid #ccd9e5;
+  padding-top: 20px;
+}
+.bar-group {
+  height: 100%;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 8px;
+}
+.bar {
+  width: min(42px,85%);
+  background: linear-gradient(#38bdf8,#0369a1);
+  border-radius: 6px 6px 0 0;
+}
+.bar-group span { font-size: 12px; color: #64748b; }
+.area {
+  margin: 18px 0;
+}
+.area-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+.track {
+  height: 12px;
+  background: #e2edf5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  background: #0ea5e9;
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th,td {
+  padding: 13px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5edf4;
+}
+th { color: #075985; background: #f0f8fc; }
+footer {
+  text-align: center;
+  color: #718096;
+  padding: 25px;
+  font-size: 13px;
+}
+@media(max-width:600px) {
+  header { padding: 24px 18px; }
+  .number { font-size: 25px; }
+  .panel { padding: 14px; }
+  table { font-size: 12px; }
+  th,td { padding: 10px 5px; }
+}
+</style>
 </head>
 <body>
-  <h1>Welcome to Mumbai Data Dashboard</h1>
-  <p>Your data dashboard website is being prepared.</p>
+
+<header>
+  <h1>💧 Mumbai Water Dashboard</h1>
+  <p>Water Supply, Consumption & Distribution Analysis</p>
+</header>
+
+<main>
+  <div class="notice">
+    ⚠️ Demonstration dashboard: All figures below are
+    illustrative sample data, not official Mumbai statistics.
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <p>Daily Water Supply</p>
+      <div class="number">3,850</div>
+      <div class="unit">Million Litres / Day</div>
+    </div>
+    <div class="card">
+      <p>Daily Water Demand</p>
+      <div class="number">4,200</div>
+      <div class="unit">Million Litres / Day</div>
+    </div>
+    <div class="card">
+      <p>Water Coverage</p>
+      <div class="number">92%</div>
+      <div class="unit">Illustrative coverage</div>
+    </div>
+    <div class="card">
+      <p>Estimated Water Loss</p>
+      <div class="number">18%</div>
+      <div class="unit">Illustrative loss rate</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>📊 Monthly Water Consumption</h2>
+    <div class="panel">
+      <p class="unit">Sample consumption in million litres</p>
+      <div class="chart">
+        <div class="bar-group">
+          <div class="bar" style="height:65%"></div>
+          <span>Jan</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:72%"></div>
+          <span>Feb</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:60%"></div>
+          <span>Mar</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:80%"></div>
+          <span>Apr</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:90%"></div>
+          <span>May</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:75%"></div>
+          <span>Jun</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📍 Area-wise Water Distribution</h2>
+    <div class="panel">
+      <div class="area">
+        <div class="area-label"><span>South Mumbai</span><b>85%</b></div>
+        <div class="track"><div class="fill" style="width:85%"></div></div>
+      </div>
+      <div class="area">
+        <div class="area-label"><span>Western Suburbs</span><b>75%</b></div>
+        <div class="track"><div class="fill" style="width:75%"></div></div>
+      </div>
+      <div class="area">
+        <div class="area-label"><span>Eastern Suburbs</span><b>80%</b></div>
+        <div class="track"><div class="fill" style="width:80%"></div></div>
+      </div>
+      <div class="area">
+        <div class="area-label"><span>Central Mumbai</span><b>90%</b></div>
+        <div class="track"><div class="fill" style="width:90%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📋 Water Supply Data</h2>
+    <div class="panel" style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Supply</th>
+            <th>Demand</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>South Mumbai</td><td>850</td><td>900</td><td>Normal</td></tr>
+          <tr><td>Western Suburbs</td><td>1,200</td><td>1,400</td><td>Monitor</td></tr>
+          <tr><td>Eastern Suburbs</td><td>900</td><td>1,000</td><td>Normal</td></tr>
+          <tr><td>Central Mumbai</td><td>900</td><td>900</td><td>Normal</td></tr>
+        </tbody>
+      </table>
+      <p class="unit">All supply and demand values are illustrative ML/day.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Mumbai Water Dashboard | Created with GitHub Pages
+  <br>Educational project using sample data
+</footer>
+
 </body>
 </html>

@@ -1,245 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mumbai Water Dashboard</title>
+<title>Mumbai Water Operations Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f6fb;
-  color: #19324b;
-}
-header {
-  background: linear-gradient(120deg,#075985,#0284c7);
-  color: white;
-  padding: 28px 6%;
-}
-header h1 { margin: 0 0 10px; }
-header p { margin: 0; opacity: .9; }
-main { max-width: 1150px; margin: auto; padding: 25px 18px; }
-.notice {
-  background: #fff4d6;
-  color: #805b00;
-  padding: 12px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  font-size: 13px;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-  gap: 16px;
-}
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #17324b12;
-}
-.card p { color: #65798d; margin: 0 0 12px; }
-.number { font-size: 30px; font-weight: bold; color: #0284c7; }
-.unit { font-size: 12px; color: #718096; }
-section { margin-top: 28px; }
-h2 { font-size: 20px; }
-.panel {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #17324b12;
-}
-.chart {
-  height: 210px;
-  display: flex;
-  align-items: end;
-  justify-content: space-around;
-  gap: 12px;
-  border-bottom: 1px solid #ccd9e5;
-  padding-top: 20px;
-}
-.bar-group {
-  height: 100%;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: end;
-  align-items: center;
-  gap: 8px;
-}
-.bar {
-  width: min(42px,85%);
-  background: linear-gradient(#38bdf8,#0369a1);
-  border-radius: 6px 6px 0 0;
-}
-.bar-group span { font-size: 12px; color: #64748b; }
-.area {
-  margin: 18px 0;
-}
-.area-label {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 7px;
-  font-size: 14px;
-}
-.track {
-  height: 12px;
-  background: #e2edf5;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.fill {
-  height: 100%;
-  background: #0ea5e9;
-  border-radius: 10px;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-th,td {
-  padding: 13px 10px;
-  text-align: left;
-  border-bottom: 1px solid #e5edf4;
-}
-th { color: #075985; background: #f0f8fc; }
-footer {
-  text-align: center;
-  color: #718096;
-  padding: 25px;
-  font-size: 13px;
-}
-@media(max-width:600px) {
-  header { padding: 24px 18px; }
-  .number { font-size: 25px; }
-  .panel { padding: 14px; }
-  table { font-size: 12px; }
-  th,td { padding: 10px 5px; }
-}
+:root{--navy:#062b46;--navy2:#0b3d62;--blue:#1677e8;--pale:#eef4ff;--ink:#152b49;--muted:#7c8ba2;--line:#e8eef6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#edf3fc;color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+.app{min-height:100vh;display:flex;background:linear-gradient(130deg,#edf4ff,#f8fbff)}
+.sidebar{width:218px;background:linear-gradient(180deg,#092d50,#061f3e);color:#fff;padding:24px 14px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{padding:2px 10px 28px;border-bottom:1px solid #ffffff20}.brand-mark{font-size:28px}.brand h2{font-size:22px;margin:7px 0 3px}.brand p{font-size:12px;color:#c3d4e8;margin:0;line-height:1.5}
+.nav{padding-top:20px;display:grid;gap:7px}.nav a{color:#d7e5f6;text-decoration:none;padding:12px 13px;border-radius:10px;font-size:13px;display:flex;gap:12px;align-items:center}.nav a.active,.nav a:hover{background:linear-gradient(90deg,#1677ed,#2465df);color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.help{margin-top:auto;border-top:1px solid #ffffff20;padding:20px 9px 0;font-size:12px;color:#d6e3f3;line-height:1.5}
+.main{min-width:0;flex:1}.topbar{height:72px;background:#082e50;color:#fff;display:flex;align-items:center;padding:0 28px;gap:22px}.search{background:#ffffff13;border-radius:28px;padding:12px 18px;width:min(430px,45%);color:#dbe9f8;font-size:13px}.top-right{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:13px}.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #ffffff70}.profile{display:flex;align-items:center;gap:10px}.profile small{display:block;color:#b8cbe0;margin-top:3px}
+.content{padding:24px 25px 30px;max-width:1600px;margin:auto}.welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin:0 0 20px}.eyebrow{display:inline-block;background:#dceaff;color:#1958a7;border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700}.welcome h1{font-size:27px;margin:8px 0 4px;letter-spacing:-.5px}.welcome p{margin:0;color:#62748e;font-size:14px}.period{background:#fff;border:1px solid #e2eaf5;border-radius:10px;padding:12px 15px;font-weight:600;font-size:13px;box-shadow:0 3px 12px #153c6810}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:17px}.metric{background:#fff;border:1px solid #e7edf6;border-radius:15px;padding:18px 18px 13px;box-shadow:0 5px 18px #183d6810;min-width:0}.metric-head{display:flex;align-items:center;gap:12px}.bubble{height:43px;width:43px;border-radius:50%;display:grid;place-items:center;color:white;font-size:19px;flex-shrink:0}.b1{background:#1677ef}.b2{background:#16ad80}.b3{background:#8b42ec}.b4{background:#ff922e}.metric label{font-size:12px;color:#52647e;font-weight:600}.metric strong{display:block;font-size:27px;line-height:1.2;margin-top:4px;color:#102b50}.metric .delta{font-size:11px;color:#169c6c;margin-left:7px;font-weight:700}.metric .sub{font-size:10px;color:#9aa8ba;margin-top:4px}.spark{width:100%;height:38px;margin-top:7px}
+.panels{display:grid;grid-template-columns:1.55fr 1fr;gap:17px;margin-bottom:17px}.panel{background:#fff;border:1px solid #e6edf7;border-radius:15px;padding:19px;box-shadow:0 5px 18px #183d680c;min-width:0}.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.panel-title h2{font-size:17px;margin:0;letter-spacing:-.3px}.legend{display:flex;gap:13px;font-size:11px;color:#5b6d85}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.chartbox{height:225px;position:relative}.donut-layout{display:flex;align-items:center;gap:18px;min-height:225px}.donut{width:58%;height:210px;position:relative}.donut-legend{flex:1;display:grid;gap:15px;font-size:12px}.donut-legend div{display:flex;justify-content:space-between;gap:8px}.bottom{display:grid;grid-template-columns:1.55fr 1fr;gap:17px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}th{text-align:left;color:#53647c;background:#f5f8fd;padding:11px 9px;font-weight:700}td{padding:11px 9px;border-bottom:1px solid #edf1f7}.staff{display:flex;align-items:center;gap:9px}.staff img{width:30px;height:30px;object-fit:cover;border-radius:50%}.status{border-radius:20px;padding:5px 9px;background:#e2f7ed;color:#168457;font-size:10px;font-weight:700}.status.warn{background:#fff0dc;color:#b86b13}.status.blue{background:#e4efff;color:#2167c4}.link{color:#1472e8;font-weight:700;font-size:12px;text-decoration:none}.staff-list{display:grid;gap:13px}.staff-row{display:flex;align-items:center;gap:10px}.staff-row img{height:38px;width:38px;border-radius:50%;object-fit:cover}.staff-row .person{flex:1;min-width:0}.person b{font-size:12px;display:block}.person small{font-size:10px;color:#91a0b2}.amount{font-size:12px;font-weight:700;color:#18395f}
+.mobile-preview{position:fixed;right:28px;top:150px;width:235px;height:505px;background:#fff;border:9px solid #b8d5f5;border-radius:37px;box-shadow:0 18px 50px #0d345533;z-index:4;padding:15px 11px;display:flex;flex-direction:column;overflow:hidden}.mobile-notch{height:12px;width:70px;background:#dce5f0;border-radius:10px;margin:-9px auto 15px}.mobile-head{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;margin-bottom:13px}.mobile-head img{height:30px;width:30px;border-radius:50%;object-fit:cover}.mobile-head small{display:block;color:#8a9bb0;font-weight:400}.phone-card{background:#075184;color:white;border-radius:13px;padding:13px;margin-bottom:8px;font-size:10px}.phone-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.phone-card b{font-size:18px;display:block;margin:5px 0}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 5px;text-align:center;margin:10px 0;font-size:9px;color:#51647b}.quick span{font-size:18px;display:block;margin-bottom:4px}.phone-bottom{margin-top:auto;border-top:1px solid #edf1f6;padding-top:12px;display:flex;justify-content:space-around;font-size:9px;color:#6b7d91}
+@media(max-width:1150px){.mobile-preview{display:none}.panels,.bottom{grid-template-columns:1.2fr 1fr}}
+@media(max-width:800px){.sidebar{width:65px;padding:18px 8px}.brand{padding:0 4px 18px;text-align:center}.brand h2,.brand p,.nav .navtext,.help{display:none}.nav a{justify-content:center;padding:13px 5px}.nav .ico{font-size:18px}.topbar{padding:0 15px}.content{padding:18px 14px}.metrics{grid-template-columns:repeat(2,1fr)}.panels,.bottom{grid-template-columns:1fr}.welcome h1{font-size:22px}}
+@media(max-width:480px){.topbar{height:60px}.search{width:auto;flex:1}.top-right .lang{display:none}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:22px}.welcome{display:block}.period{display:inline-block;margin-top:12px}.donut-layout{flex-direction:column}.donut{width:100%}}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>💧 Mumbai Water Dashboard</h1>
-  <p>Water Supply, Consumption & Distribution Analysis</p>
-</header>
-
-<main>
-  <div class="notice">
-    ⚠️ Demonstration dashboard: All figures below are
-    illustrative sample data, not official Mumbai statistics.
-  </div>
-
-  <div class="cards">
-    <div class="card">
-      <p>Daily Water Supply</p>
-      <div class="number">3,850</div>
-      <div class="unit">Million Litres / Day</div>
-    </div>
-    <div class="card">
-      <p>Daily Water Demand</p>
-      <div class="number">4,200</div>
-      <div class="unit">Million Litres / Day</div>
-    </div>
-    <div class="card">
-      <p>Water Coverage</p>
-      <div class="number">92%</div>
-      <div class="unit">Illustrative coverage</div>
-    </div>
-    <div class="card">
-      <p>Estimated Water Loss</p>
-      <div class="number">18%</div>
-      <div class="unit">Illustrative loss rate</div>
-    </div>
-  </div>
-
-  <section>
-    <h2>📊 Monthly Water Consumption</h2>
-    <div class="panel">
-      <p class="unit">Sample consumption in million litres</p>
-      <div class="chart">
-        <div class="bar-group">
-          <div class="bar" style="height:65%"></div>
-          <span>Jan</span>
-        </div>
-        <div class="bar-group">
-          <div class="bar" style="height:72%"></div>
-          <span>Feb</span>
-        </div>
-        <div class="bar-group">
-          <div class="bar" style="height:60%"></div>
-          <span>Mar</span>
-        </div>
-        <div class="bar-group">
-          <div class="bar" style="height:80%"></div>
-          <span>Apr</span>
-        </div>
-        <div class="bar-group">
-          <div class="bar" style="height:90%"></div>
-          <span>May</span>
-        </div>
-        <div class="bar-group">
-          <div class="bar" style="height:75%"></div>
-          <span>Jun</span>
-        </div>
-      </div>
-    </div>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">🌊</div><h2>Mumbai Water</h2><p>Supply & Distribution<br>Management</p></div>
+ <nav class="nav">
+  <a class="active" href="#"><span class="ico">▦</span><span class="navtext">Dashboard</span></a>
+  <a href="#supply"><span class="ico">💧</span><span class="navtext">Water Supply</span></a>
+  <a href="#demand"><span class="ico">◉</span><span class="navtext">Water Demand</span></a>
+  <a href="#wards"><span class="ico">⌖</span><span class="navtext">Ward Management</span></a>
+  <a href="#quality"><span class="ico">♧</span><span class="navtext">Water Quality</span></a>
+  <a href="#reports"><span class="ico">▥</span><span class="navtext">Reports</span></a>
+  <a href="#team"><span class="ico">♙</span><span class="navtext">Field Staff</span></a>
+  <a href="#settings"><span class="ico">⚙</span><span class="navtext">Settings</span></a>
+ </nav>
+ <div class="help">🎧 &nbsp; Need Help?<br>&nbsp;&nbsp;&nbsp;&nbsp; Contact Control Room</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="search">⌕ &nbsp; Search ward, reservoir or staff...</div><div class="top-right"><span class="lang">🇮🇳 English⌄</span><span>🔔 <sup style="color:#ff8d39">3</sup></span><div class="profile"><img class="avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Admin profile"><div><b>Water Control</b><small>Administrator</small></div></div></div></header>
+ <div class="content">
+  <div class="welcome"><div><span class="eyebrow">WELCOME BACK!</span><h1>Mumbai Water Operations</h1><p>Monitor supply, demand, distribution and field operations across Mumbai</p></div><div class="period">▦ &nbsp; This Month⌄</div></div>
+  <section class="metrics">
+   <div class="metric"><div class="metric-head"><div class="bubble b1">💧</div><div><label>Total Water Supply</label><strong>3,850 <span style="font-size:11px">MLD</span><span class="delta">↑ 4.8%</span></strong><div class="sub">Daily treated water supplied</div></div></div><svg class="spark" viewBox="0 0 220 38"><polyline points="0,29 25,24 45,28 68,15 91,20 115,12 138,18 160,9 185,12 220,2" fill="none" stroke="#1677ef" stroke-width="2.5"/></svg></div>
+   <div class="metric"><div class="metric-head"><div class="bubble b2">◉</div><div><label>Active Reservoirs</label><strong>7 <span class="delta">↑ 1.2%</span></strong><div class="sub">Major reservoirs monitored</div></div></div><svg class="spark" viewBox="0 0 220 38"><polyline points="0,28 25,25 45,29 68,16 91,21 115,12 138,18 160,9 185,12 220,3" fill="none" stroke="#16ad80" stroke-width="2.5"/></svg></div>
+   <div class="metric"><div class="metric-head"><div class="bubble b3">✓</div><div><label>Water Quality Passed</label><strong>96.8<span style="font-size:11px">%</span><span class="delta">↑ 2.1%</span></strong><div class="sub">Sample test pass rate</div></div></div><svg class="spark" viewBox="0 0 220 38"><polyline points="0,30 25,24 45,28 68,17 91,20 115,12 138,18 160,9 185,12 220,2" fill="none" stroke="#8b42ec" stroke-width="2.5"/></svg></div>
+   <div class="metric"><div class="metric-head"><div class="bubble b4">⚠</div><div><label>Open Supply Alerts</label><strong>18 <span class="delta" style="color:#e36d42">↓ 6%</span></strong><div class="sub">Require field team attention</div></div></div><svg class="spark" viewBox="0 0 220 38"><polyline points="0,29 25,22 45,28 68,17 91,20 115,11 138,18 160,9 185,12 220,2" fill="none" stroke="#ff922e" stroke-width="2.5"/></svg></div>
   </section>
-
-  <section>
-    <h2>📍 Area-wise Water Distribution</h2>
-    <div class="panel">
-      <div class="area">
-        <div class="area-label"><span>South Mumbai</span><b>85%</b></div>
-        <div class="track"><div class="fill" style="width:85%"></div></div>
-      </div>
-      <div class="area">
-        <div class="area-label"><span>Western Suburbs</span><b>75%</b></div>
-        <div class="track"><div class="fill" style="width:75%"></div></div>
-      </div>
-      <div class="area">
-        <div class="area-label"><span>Eastern Suburbs</span><b>80%</b></div>
-        <div class="track"><div class="fill" style="width:80%"></div></div>
-      </div>
-      <div class="area">
-        <div class="area-label"><span>Central Mumbai</span><b>90%</b></div>
-        <div class="track"><div class="fill" style="width:90%"></div></div>
-      </div>
-    </div>
+  <section class="panels">
+   <div class="panel" id="supply"><div class="panel-title"><h2>📊 Water Supply & Demand Trend</h2><div class="legend"><span><i class="dot" style="background:#1677ef"></i>Supply</span><span><i class="dot" style="background:#16ad80"></i>Demand</span></div></div><div class="chartbox"><canvas id="trend"></canvas></div></div>
+   <div class="panel" id="demand"><div class="panel-title"><h2>Water Distribution by Zone</h2><span class="link">View report →</span></div><div class="donut-layout"><div class="donut"><canvas id="zones"></canvas></div><div class="donut-legend"><div><span><i class="dot" style="background:#1677ef"></i>South Mumbai</span><b>24%</b></div><div><span><i class="dot" style="background:#16ad80"></i>Western</span><b>32%</b></div><div><span><i class="dot" style="background:#ff9b38"></i>Eastern</span><b>26%</b></div><div><span><i class="dot" style="background:#9a61e8"></i>Central</span><b>18%</b></div></div></div></div>
   </section>
-
-  <section>
-    <h2>📋 Water Supply Data</h2>
-    <div class="panel" style="overflow-x:auto">
-      <table>
-        <thead>
-          <tr>
-            <th>Area</th>
-            <th>Supply</th>
-            <th>Demand</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>South Mumbai</td><td>850</td><td>900</td><td>Normal</td></tr>
-          <tr><td>Western Suburbs</td><td>1,200</td><td>1,400</td><td>Monitor</td></tr>
-          <tr><td>Eastern Suburbs</td><td>900</td><td>1,000</td><td>Normal</td></tr>
-          <tr><td>Central Mumbai</td><td>900</td><td>900</td><td>Normal</td></tr>
-        </tbody>
-      </table>
-      <p class="unit">All supply and demand values are illustrative ML/day.</p>
-    </div>
+  <section class="bottom">
+   <div class="panel" id="wards"><div class="panel-title"><h2>📍 Ward-wise Water Status</h2><a class="link" href="#reports">View All →</a></div><div class="table-wrap"><table><thead><tr><th>Ward / Area</th><th>Supply (MLD)</th><th>Demand (MLD)</th><th>Availability</th><th>Status</th></tr></thead><tbody>
+   <tr><td>South Mumbai</td><td>850</td><td>900</td><td>94%</td><td><span class="status">Normal</span></td></tr>
+   <tr><td>Western Suburbs</td><td>1,200</td><td>1,400</td><td>86%</td><td><span class="status warn">Monitor</span></td></tr>
+   <tr><td>Eastern Suburbs</td><td>900</td><td>1,000</td><td>90%</td><td><span class="status">Normal</span></td></tr>
+   <tr><td>Central Mumbai</td><td>900</td><td>900</td><td>100%</td><td><span class="status blue">Stable</span></td></tr>
+   </tbody></table></div><p style="font-size:10px;color:#98a5b6;margin:13px 0 0">Illustrative sample figures for dashboard demonstration only.</p></div>
+   <div class="panel" id="team"><div class="panel-title"><h2>👥 Field Operations Team</h2><a class="link" href="#team">View Team →</a></div><div class="staff-list">
+    <div class="staff-row"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Field staff member"><div class="person"><b>Rahul Sharma</b><small>Water Quality Officer · Zone 1</small></div><span class="status">On duty</span></div>
+    <div class="staff-row"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Field staff member"><div class="person"><b>Priya Mehta</b><small>Distribution Engineer · Zone 2</small></div><span class="status">On duty</span></div>
+    <div class="staff-row"><img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Field staff member"><div class="person"><b>Amit Singh</b><small>Maintenance Supervisor · Zone 3</small></div><span class="status warn">Assigned</span></div>
+    <div class="staff-row"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Field staff member"><div class="person"><b>Neha Kapoor</b><small>Field Technician · Zone 4</small></div><span class="status blue">Available</span></div>
+   </div></div>
   </section>
+ </div>
 </main>
-
-<footer>
-  Mumbai Water Dashboard | Created with GitHub Pages
-  <br>Educational project using sample data
-</footer>
-
+</div>
+<div class="mobile-preview">
+ <div class="mobile-notch"></div>
+ <div class="mobile-head"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Admin"><div>Hi, Control Room<small>Mumbai Water Admin</small></div><span style="margin-left:auto">☰</span></div>
+ <div class="phone-grid"><div class="phone-card">💧 &nbsp;Today's Supply<b>3,850 MLD</b><small>Across all zones</small></div><div class="phone-card">⌖ &nbsp;Active Alerts<b>18 Open</b><small>6 need review</small></div></div>
+ <div class="phone-card">📍 Next Inspection<b>Andheri East</b><small>Field team · 11:30 AM</small></div>
+ <div class="quick"><div><span>＋</span>New Alert</div><div><span>💧</span>Supply</div><div><span>♧</span>Quality</div><div><span>⌖</span>Wards</div><div><span>▤</span>Reports</div><div><span>☎</span>Support</div></div>
+ <div style="font-size:11px;font-weight:700;margin:13px 0 9px">Field Staff Updates</div>
+ <div class="staff-row"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Field staff"><div class="person"><b>Priya Mehta</b><small>Inspection completed</small></div></div>
+ <div class="staff-row" style="margin-top:12px"><img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Field staff"><div class="person"><b>Amit Singh</b><small>Repair in progress</small></div></div>
+ <div class="phone-bottom"><span>⌂ Home</span><span>♙ Team</span><span>⌖ Map</span><span>▤ More</span></div>
+</div>
+<script>
+const common={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#092d50',padding:10}}};
+new Chart(document.getElementById('trend'),{type:'line',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[{label:'Supply',data:[2900,3250,3480,3360,3550,3650,3850],borderColor:'#1677ef',backgroundColor:'rgba(22,119,239,.08)',fill:true,tension:.35,pointRadius:3,borderWidth:2},{label:'Demand',data:[2700,2950,3100,3000,3200,3250,3400],borderColor:'#16ad80',backgroundColor:'rgba(22,173,128,.06)',fill:true,tension:.35,pointRadius:3,borderWidth:2}]},options:{...common,scales:{x:{grid:{color:'#edf1f7'},ticks:{color:'#62748e',font:{size:10}}},y:{min:0,max:4500,grid:{color:'#edf1f7'},ticks:{color:'#62748e',font:{size:10},callback:v=>v.toLocaleString()+' MLD'}}}}});
+new Chart(document.getElementById('zones'),{type:'doughnut',data:{labels:['South Mumbai','Western Suburbs','Eastern Suburbs','Central Mumbai'],datasets:[{data:[24,32,26,18],backgroundColor:['#1677ef','#16ad80','#ff9b38','#9a61e8'],borderWidth:0,hoverOffset:5}]},options:{...common,cutout:'68%'}});
+</script>
 </body>
 </html>

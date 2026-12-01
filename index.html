@@ -1,67 +1,245 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Customer FMS | Mumbai</title>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mumbai Water Dashboard</title>
 <style>
-:root{--navy:#102653;--blue:#2869df;--purple:#7541b8;--bg:#eef3ff;--ink:#17294d;--muted:#71809b;--line:#e2e9f5;--green:#109b72;--orange:#e99a32;--red:#dc4b5a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:700}.primary{background:linear-gradient(100deg,#1768e8,#7040bb);color:white}.soft{background:#eaf1ff;color:#2456a6}.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#102653,#28518e,#7541b8);padding:20px}.loginbox{background:white;padding:30px;border-radius:20px;width:min(430px,100%);box-shadow:0 20px 55px #071a3b55}.loginbox h1{margin:12px 0 4px}.loginbox p,.muted{color:var(--muted)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:700;color:#5d6c86}.field input,.field select{border:1px solid #d8e1f0;border-radius:8px;padding:11px;width:100%}.demo{background:#f1f5fc;padding:12px;border-radius:9px;font-size:12px;line-height:1.7;margin-top:15px}
-.app{display:none}.side{position:fixed;inset:0 auto 0 0;width:225px;background:linear-gradient(#102b5a,#0b1e42);color:white;padding:22px 14px;display:flex;flex-direction:column}.brand{font-size:22px;font-weight:800;padding:5px 10px 28px}.brand small{display:block;font-size:12px;font-weight:400;color:#c9d7f1}.nav{display:grid;gap:8px}.nav button{background:transparent;color:#dce7ff;text-align:left}.nav button.active,.nav button:hover{background:#2167dc;color:white}.main{margin-left:225px}.top{height:68px;background:#102a56;color:white;display:flex;justify-content:space-between;align-items:center;padding:0 25px}.top input{width:min(430px,50vw);border-radius:25px;padding:11px 17px;background:#213e70;border:1px solid #385481;color:white}.content{padding:24px;max-width:1650px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.welcome h1{margin:8px 0 4px;font-size:28px}.welcome p{margin:0;color:var(--muted)}.tag{background:#dceaff;color:#2058ae;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:17px}.metric{color:white;border-radius:17px;padding:19px 20px;min-height:130px;box-shadow:0 10px 25px #203c741c;position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #ffffff40;border-radius:50%;right:-20px;top:-35px;box-shadow:0 0 0 15px #ffffff0d,0 0 0 30px #ffffff0d}.metric label{font-size:12px;font-weight:800;letter-spacing:.4px;opacity:.92}.metric strong{display:block;font-size:39px;margin:10px 0 2px}.metric small{opacity:.9}.metric.blue{background:linear-gradient(130deg,#367be9,#4c9be9)}.metric.orange{background:linear-gradient(130deg,#e88b28,#f5b344)}.metric.green{background:linear-gradient(130deg,#119a75,#38c49b)}.metric.red{background:linear-gradient(130deg,#d94659,#f07986)}
-.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;margin-bottom:16px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 18px #1c39700a;min-width:0}.panel h2{font-size:17px;margin:0 0 14px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.chart{width:100%;height:245px;display:block}.chart text{font-family:inherit;fill:#7a88a0;font-size:11px}.chart .gridline{stroke:#e8edf6;stroke-width:1}.chart .axis{stroke:#cbd5e4;stroke-width:1}.chart .line{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart .dot{stroke:white;stroke-width:2}.donutrow{display:flex;align-items:center;justify-content:space-around;gap:15px;min-height:240px}.donut{width:190px;height:190px;flex:0 0 190px}.legend{display:grid;gap:14px;font-size:13px}.legend div{display:flex;align-items:center;gap:9px}.swatch{width:11px;height:11px;border-radius:50%;display:inline-block}.chartnote{font-size:11px;color:var(--muted);margin-top:5px}
-.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.staffgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.performance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}.perf-panel{background:linear-gradient(145deg,#fff,#f7f5ff);border:1px solid #e4e2f5;border-radius:20px;padding:18px;box-shadow:0 8px 24px #403a8510}.perf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.perf-head h2{font-size:17px;margin:4px 0}.perf-kicker{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#6766a7}.perf-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 8px}.perf-filters label{font-size:11px;color:#71809b;font-weight:700}.perf-filters input{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #dce2ef;border-radius:10px;background:#fff;color:#263653}.perf-actions{display:flex;gap:8px;margin-bottom:9px}.perf-actions button{flex:1;font-size:11px;padding:9px}.perf-summary{font-size:10px;color:#8993a7;margin:0 0 10px}.perf-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.perf-count{border-radius:12px;padding:11px 5px;text-align:center;min-width:0}.perf-count strong{display:block;font-size:23px}.perf-count span{font-size:9px;font-weight:800;letter-spacing:.3px}.perf-count.pending{background:#fff5df;color:#b27a16}.perf-count.completed{background:#e5f8ef;color:#07865e}.perf-count.cancelled{background:#ffedf0;color:#c73f5a}.perf-count.issues{background:#f1eaff;color:#8050ad}.perf-chartrow{display:flex;align-items:center;justify-content:space-around;gap:10px;padding:14px 0 2px}.perf-donut{width:145px;height:145px;border-radius:50%;display:grid;place-items:center;position:relative;flex:0 0 145px}.perf-donut:before{content:"";position:absolute;inset:17px;background:#fff;border-radius:50%}.perf-donut b{z-index:1;font-size:24px}.perf-donut small{z-index:1;position:absolute;margin-top:34px;font-size:9px;color:#8791a5;font-weight:800;letter-spacing:1px}.perf-legend{display:grid;gap:10px;font-size:11px;color:#69758c;min-width:90px}.perf-legend div{display:flex;align-items:center;gap:7px}.perf-legend b{margin-left:auto;color:#253553}.staffcard{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 5px 18px #1c39700a;display:flex;gap:12px;align-items:center;min-width:0}.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#dce8ff;flex:0 0 52px}.staffcard h3{font-size:14px;margin:0 0 4px}.staffcard .email{font-size:10px;color:var(--muted);overflow-wrap:anywhere}.staffstats{display:flex;gap:12px;margin-top:9px;font-size:11px}.staffstats b{font-size:14px;display:block}
-.toolbar{display:flex;gap:9px;margin-bottom:13px;flex-wrap:wrap}.toolbar input,.toolbar select{border:1px solid #dbe3f1;border-radius:8px;padding:10px;background:white}.toolbar input{flex:1;min-width:200px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:950px;font-size:12px}th{background:linear-gradient(90deg,#243c83,#743a9e);color:white;text-align:left;padding:12px;white-space:nowrap}td{padding:12px;border-bottom:1px solid #edf0f6}tbody tr:nth-child(even){background:#f8faff}.pill{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}.Pending{background:#fff2d9;color:#9b6500}.Completed,.Done{background:#dcf7ed;color:#087c58}.Cancelled{background:#ffe5e8;color:#bf2c40}.hidden{display:none!important}.modalbg{display:none;position:fixed;inset:0;background:#071a3b88;z-index:5;place-items:center;padding:15px}.modal{background:white;border-radius:16px;padding:22px;width:min(900px,100%);max-height:90vh;overflow:auto}.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stage{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfcff}.stage h3{margin:0 0 8px}.notice{background:#fff8e8;border:1px solid #f5dfaa;color:#805b11;padding:11px;border-radius:9px;font-size:12px;margin:12px 0}.empty{text-align:center;padding:30px;color:var(--muted)}
-@media(max-width:1150px){.staffgrid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:900px){.grid,.stages{grid-template-columns:1fr}}@media(max-width:650px){.side{width:62px;padding:12px 5px}.brand{font-size:0}.brand:after{content:"CF";font-size:18px}.brand small,.nav span{display:none}.nav button{text-align:center;font-size:0}.nav button:after{content:attr(data-short);font-size:15px}.main{margin-left:62px}.content{padding:14px 10px}.top{padding:0 10px}.top input{width:42vw}.welcome{align-items:flex-start;flex-direction:column}.metric{padding:13px}.metric strong{font-size:30px}.staffgrid{grid-template-columns:1fr}.donutrow{flex-direction:column}.donut{width:160px;height:160px;flex-basis:160px}}
-</style></head><body>
-<div id="login" class="login"><div class="loginbox"><span class="tag">MUMBAI CUSTOMER OPERATIONS</span><h1>Customer FMS</h1><p>Sign in to manage customer follow-ups and stage activity.</p><form id="loginForm"><div class="field"><label>Email address</label><input id="email" type="email" required placeholder="name@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" required placeholder="Password"></div><button class="primary" style="width:100%">Sign in</button><p id="err" style="color:#c33;font-size:12px"></p></form><div class="demo"><b>Demo login — prototype only</b><br>Admin: admin@mumbaifms.demo / demo123<br>Manager: manager@mumbaifms.demo / demo123<br>Staff: use a registered staff email / demo123</div></div></div>
-<div id="app" class="app"><aside class="side"><div class="brand">Customer FMS<small>Mumbai · Follow-up Management</small></div><nav class="nav"><button class="active" data-page="dash" data-short="▦">▦ <span>Dashboard</span></button><button data-page="tasks" data-short="✓">✓ <span>FMS Tasks</span></button><button data-page="records" data-short="▤">▤ <span>My Records</span></button><button id="staffTab" data-page="staff" data-short="♙">♙ <span>Staff</span></button></nav></aside>
-<main class="main"><header class="top"><input id="searchAll" placeholder="Search customer, phone or requirement…"><div><b id="who"></b> &nbsp; <button class="soft" id="logout">Logout</button></div></header><div class="content">
-<section id="dash"><div class="welcome"><div><span class="tag">ADMIN / MANAGER OVERVIEW</span><h1>Customer FMS Dashboard</h1><p>Track issued tasks, current-day work, team performance and stage progress.</p></div><button class="primary adminOnly" id="new1">＋ Create new task</button></div>
-<div class="cards" id="cards"></div>
-<div class="grid"><div class="panel"><div class="panelhead"><h2>Overall task status</h2><span class="tag">All issued tasks</span></div><svg id="overallChart" class="chart" viewBox="0 0 600 250" role="img" aria-label="Overall task status bar chart"></svg><div class="chartnote">Counts of all tasks grouped by current overall status.</div></div>
-<div class="panel"><div class="panelhead"><h2>Overall task distribution</h2><span class="tag">Status split</span></div><div class="donutrow"><svg id="overallDonut" class="donut" viewBox="0 0 200 200" role="img" aria-label="Overall status doughnut chart"></svg><div class="legend" id="overallLegend"></div></div></div></div>
-<div class="sectiontitle"><div><span class="tag">TODAY</span><h2 style="margin:8px 0 0">Current-day task analytics</h2></div><span class="muted" id="todayDate"></span></div>
-<div class="cards" id="todayCards"></div><div class="grid"><div class="panel"><h2>Today's task status</h2><svg id="todayChart" class="chart" viewBox="0 0 600 250" role="img" aria-label="Today's task status bar chart"></svg><div class="chartnote">Tasks with a stage planned for today.</div></div><div class="panel"><h2>Today's task distribution</h2><div class="donutrow"><svg id="todayDonut" class="donut" viewBox="0 0 200 200"></svg><div class="legend" id="todayLegend"></div></div></div></div>
-<div class="panel"><div class="panelhead"><h2>Today's task list</h2><button class="soft" onclick="show('tasks')">View all tasks →</button></div><div id="todayTable"></div></div>
-<div class="sectiontitle"><div><span class="tag">TEAM PERFORMANCE</span><h2 style="margin:8px 0 0">Staff overview</h2></div><button class="soft" onclick="show('staff')">View staff →</button></div><div class="staffgrid" id="staffCardsDash"></div>
-</section>
-<section id="tasks" class="hidden"><div class="welcome"><div><span class="tag">TASK REGISTER</span><h1>Customer FMS</h1><p>Stage 1, 2 and 3 follow-up records.</p></div><button class="primary adminOnly" id="new2">＋ Create new task</button></div><div id="staffEntry" class="panel hidden" style="margin-bottom:14px"><h2>New customer entry</h2><form id="staffEntryForm"><div class="stages"><div class="field"><label>Customer name</label><input name="customer" required></div><div class="field"><label>Mobile number</label><input name="phone" required></div><div class="field"><label>Interest</label><input name="interest" required></div><div class="field"><label>Store visit date / online</label><input name="visit" type="date" required></div><div class="field" style="grid-column:1/-1"><label>Specific requirement</label><input name="req"></div></div><button class="primary">Save customer</button></form></div><div class="toolbar"><input id="q" placeholder="Search customer, phone or staff…"><select id="filter"><option value="All">All tasks</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select><button class="soft" id="refresh">↻ Refresh</button></div><div id="taskTable"></div></section>
-<section id="records" class="hidden"><div class="welcome"><div><span class="tag">PRIVATE STAFF RECORDS</span><h1>My Records</h1><p>Your own pending, completed and cancelled customer records.</p></div></div><div class="toolbar"><select id="recordFilter"><option value="All">All records</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select></div><div id="recordsTable"></div></section><section id="staff" class="hidden"><div class="welcome"><div><span class="tag">TEAM PERFORMANCE</span><h1>Staff performance</h1><p>Overall and date-wise task performance for every staff member.</p></div></div><div class="performance-grid" id="staffList"></div></section>
-</div></main></div><div class="modalbg" id="modal"><div class="modal" id="modalBody"></div></div>
-<script>
-const STAFF=[["Shiva","pjeecomagent@gmail.com","https://randomuser.me/api/portraits/men/32.jpg"],["Nancy","pjeecom.agent2@gmail.com","https://randomuser.me/api/portraits/women/44.jpg"],["Meghana","pjeonlineagent@gmail.com","https://randomuser.me/api/portraits/women/68.jpg"],["Anjali","anjalipje@gmail.com","https://randomuser.me/api/portraits/women/21.jpg"],["Vinita","vinithapje@gmail.com","https://randomuser.me/api/portraits/women/56.jpg"],["Siddanth","ecomajentpje@gmail.com","https://randomuser.me/api/portraits/men/45.jpg"],["Pavani","pjeecom.crm@gmail.com","https://randomuser.me/api/portraits/women/32.jpg"]];
-const USERS={"admin@mumbaifms.demo":{name:"Admin",role:"admin"},"manager@mumbaifms.demo":{name:"Manager",role:"manager"}};STAFF.forEach(([n,e])=>USERS[e]={name:n,role:"staff",photo:STAFF.find(x=>x[1]===e)[2]});
-const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};const shift=(s,n)=>{let d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};const fmt=s=>s?new Date(s.slice(0,10)+"T12:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—";let user=null,tasks=[];
-const samples=()=>[{id:1,customer:"Rahul Sharma",phone:"9876543210",visit:shift(today(),2),req:"Water purifier follow-up",staff:"Shiva",email:STAFF[0][1],stage:1,s:[{p:today(),c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"}]},{id:2,customer:"Priya Mehta",phone:"8765432109",visit:shift(today(),1),req:"Service enquiry",staff:"Nancy",email:STAFF[1][1],stage:1,s:[{p:today(),c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"}]},{id:3,customer:"Amit Singh",phone:"7654321098",visit:shift(today(),-1),req:"Product demonstration",staff:"Meghana",email:STAFF[2][1],stage:2,s:[{p:shift(today(),-2),c:shift(today(),-1),a:new Date().toISOString(),st:"Done"},{p:today(),c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"}]},{id:4,customer:"Neha Kapoor",phone:"6543210987",visit:shift(today(),-2),req:"Installation follow-up",staff:"Anjali",email:STAFF[3][1],stage:3,s:[{p:shift(today(),-5),c:shift(today(),-4),a:new Date(Date.now()-86400000*3).toISOString(),st:"Done"},{p:shift(today(),-3),c:shift(today(),-2),a:new Date(Date.now()-86400000*2).toISOString(),st:"Done"},{p:today(),c:"",a:"",st:"Pending"}]},{id:5,customer:"Karan Patel",phone:"9876501234",visit:shift(today(),3),req:"New product enquiry",staff:"Vinita",email:STAFF[4][1],stage:1,s:[{p:shift(today(),1),c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"}]},{id:6,customer:"Isha Shah",phone:"9123456780",visit:shift(today(),-1),req:"Customer callback",staff:"Siddanth",email:STAFF[5][1],stage:1,s:[{p:shift(today(),-1),c:"",a:"",st:"Cancelled"},{p:"",c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"}]},{id:7,customer:"Rohan Desai",phone:"9988776655",visit:shift(today(),2),req:"Service renewal",staff:"Pavani",email:STAFF[6][1],stage:1,s:[{p:today(),c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"}]}];
-try{tasks=JSON.parse(localStorage.getItem("custFms"))||samples()}catch(e){tasks=samples()}
-function save(){localStorage.setItem("custFms",JSON.stringify(tasks))}
-function list(){return user.role==="staff"?tasks.filter(t=>t.email===user.email):tasks}
-function timing(s){if(!s.a||!s.p)return "—";if(s.p.length===10){let ad=s.a.slice(0,10);return ad<s.p?"Early":ad===s.p?"On Time":"Late"}let actual=new Date(s.a),planned=new Date(s.p);return actual.getTime()<planned.getTime()?"Early":actual.getTime()===planned.getTime()?"On Time":"Late"}
-function overdueCheck(){let changed=false;tasks.filter(t=>user.role!=="staff"||t.email===user.email).forEach(t=>{if(overall(t)!=="Pending")return;t.s.forEach(s=>{if(s.st==="Pending"&&s.p){let days=Math.floor((new Date(today()+"T12:00:00")-new Date(s.p.slice(0,10)+"T12:00:00"))/86400000);if(days>=3){s.st="Cancelled";s.a=new Date().toISOString();changed=true}}})});if(changed)save()}
-function overall(t){return t.s.some(x=>x.st==="Cancelled")?"Cancelled":t.s.every(x=>x.st==="Done")?"Completed":"Pending"}
-function pill(x){return `<span class="pill ${x}">${x}</span>`}
-function todayList(){return list().filter(t=>t.s.some(x=>x.st==="Pending"&&x.p===today()))}
-function metrics(a){return{issued:a.length,pending:a.filter(t=>overall(t)==="Pending").length,completed:a.filter(t=>overall(t)==="Completed").length,cancelled:a.filter(t=>overall(t)==="Cancelled").length}}
-const COLORS={issued:"#367be9",pending:"#e99a32",completed:"#18a77e",cancelled:"#e44e5c"};
-function metricCards(m,target){document.getElementById(target).innerHTML=[["TOTAL ISSUED TASKS",m.issued,"blue","All records"],["PENDING TASKS",m.pending,"orange","Awaiting completion"],["COMPLETED TASKS",m.completed,"green","All stages done"],["CANCELLED TASKS",m.cancelled,"red","Stopped / cancelled"]].map(x=>`<div class="metric ${x[2]}"><label>${x[0]}</label><strong>${x[1]}</strong><small>${x[3]}</small></div>`).join("")}
-function drawBars(id,m){let vals=[["Issued",m.issued,COLORS.issued],["Pending",m.pending,COLORS.pending],["Completed",m.completed,COLORS.completed],["Cancelled",m.cancelled,COLORS.cancelled]],max=Math.max(1,...vals.map(v=>v[1])),base=205,top=25,scale=(base-top)/max;let svg=`<line class="axis" x1="90" y1="${base}" x2="575" y2="${base}"/>`;[0,.25,.5,.75,1].forEach(f=>{let y=base-f*(base-top);svg+=`<line class="gridline" x1="90" y1="${y}" x2="575" y2="${y}"/><text x="76" y="${y+4}" text-anchor="end">${Math.round(max*f)}</text>`});vals.forEach((v,i)=>{let x=135+i*115,h=v[1]*scale,y=base-h;svg+=`<rect x="${x}" y="${y}" width="58" height="${Math.max(0,h)}" rx="8" fill="${v[2]}"/><text x="${x+29}" y="${Math.max(16,y-8)}" text-anchor="middle" style="font-weight:800;fill:#203456">${v[1]}</text><text x="${x+29}" y="229" text-anchor="middle">${v[0]}</text>`});document.getElementById(id).innerHTML=svg}
-function drawDonut(id,legendId,m){let vals=[["Pending",m.pending,COLORS.pending],["Completed",m.completed,COLORS.completed],["Cancelled",m.cancelled,COLORS.cancelled]],sum=vals.reduce((a,x)=>a+x[1],0),circ=2*Math.PI*70,offset=0,svg=`<circle cx="100" cy="100" r="70" fill="none" stroke="#edf1f8" stroke-width="25"/>`;vals.forEach(v=>{let len=sum?v[1]/sum*circ:0;svg+=`<circle cx="100" cy="100" r="70" fill="none" stroke="${v[2]}" stroke-width="25" stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 100 100)"/>`;offset+=len});svg+=`<text x="100" y="95" text-anchor="middle" style="font-size:27px;font-weight:800;fill:#17294d">${sum?Math.round((m.completed/sum)*100):0}%</text><text x="100" y="116" text-anchor="middle" style="font-size:11px">completed</text>`;document.getElementById(id).innerHTML=svg;document.getElementById(legendId).innerHTML=vals.map(v=>`<div><i class="swatch" style="background:${v[2]}"></i>${v[0]} <b style="margin-left:auto">${v[1]}</b></div>`).join("")}
-function table(a){if(!a.length)return '<div class="empty">No tasks to display.</div>';if(user.role==="staff"){let h='<div class="tablewrap"><table><thead><tr><th>Srno</th><th>Customer name</th><th>Mobile Number</th><th>Interest</th><th>Store visit date/online</th><th>Specific requirement</th><th>FMS</th></tr></thead><tbody>';a.forEach((t,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+t.customer+'</td><td>'+t.phone+'</td><td>'+(t.interest||'—')+'</td><td>'+fmt(t.visit)+'</td><td>'+(t.req||'—')+'</td><td><button class="soft" onclick="openTask('+t.id+')">Open</button></td></tr>'});return h+'</tbody></table></div>'}let h='<div class="tablewrap"><table><thead><tr><th>Customer</th><th>Contact</th><th>Visit date</th><th>Staff</th><th>Current stage</th><th>Overall status</th><th>Stage 1 plan</th><th>Stage 2 plan</th><th>Stage 3 plan</th><th>Action</th></tr></thead><tbody>';a.forEach(t=>{h+='<tr><td><b>'+t.customer+'</b><br><small>'+(t.req||'')+'</small></td><td>'+t.phone+'</td><td>'+fmt(t.visit)+'</td><td>'+t.staff+'</td><td>Stage '+t.stage+'</td><td>'+pill(overall(t))+'</td>';t.s.forEach(s=>{h+='<td>'+fmt(s.p)+'<br>'+pill(s.st)+(s.a?'<br><small>'+new Date(s.a).toLocaleString()+' · '+timing(s)+'</small>':'')+'</td>'});h+='<td><button class="soft" onclick="openTask('+t.id+')">Open FMS</button></td></tr>'});return h+'</tbody></table></div>'}
-function staffCards(){return STAFF.map(([n,e,img])=>{let a=tasks.filter(t=>t.email===e),m=metrics(a);return`<div class="staffcard"><img class="avatar" src="${img}" alt="${n}" onerror="this.style.display='none'"><div style="min-width:0"><h3>${n}</h3><div class="email">${e}</div><div class="staffstats"><span><b>${m.issued}</b>Assigned</span><span><b style="color:#b87916">${m.pending}</b>Pending</span><span><b style="color:#07845d">${m.completed}</b>Done</span></div></div></div>`}).join("")}
-window.staffRanges=window.staffRanges||{};
-function staffTaskDateMatch(t,from,to){let dates=[t.visit,...t.s.flatMap(s=>[s.p,s.c,s.a?s.a.slice(0,10):""])].filter(Boolean);return dates.some(d=>(!from||d>=from)&&(!to||d<=to))}
-function staffIssues(a){return a.filter(t=>!t.customer||!t.phone||!t.visit||!t.email||!t.staff).length}
-function staffPerfPanel(staff,index){let [name,email]=staff,range=window.staffRanges[index]||{from:"",to:""},all=tasks.filter(t=>t.email===email),a=all.filter(t=>staffTaskDateMatch(t,range.from,range.to)),m=metrics(a),issues=staffIssues(a),total=m.pending+m.completed+m.cancelled,donePct=total?Math.round(m.completed/total*100):0,pc=total?m.pending/total*100:0,cc=total?m.completed/total*100:0,xc=total?m.cancelled/total*100:0;let donut=total? `conic-gradient(#e5a12d 0% ${pc}%,#16a77b ${pc}% ${pc+cc}%,#dc5571 ${pc+cc}% 100%)`:"conic-gradient(#e9edf5 0% 100%)";return `<article class="perf-panel"><div class="perf-head"><div><div class="perf-kicker">SECTION 1 · OVERALL / DATE-WISE</div><h2>${name}</h2><div class="muted" style="font-size:10px">${email}</div></div><span class="tag">${range.from||range.to?"DATE-WISE":"OVERALL"}</span></div><div class="perf-filters"><label>From Date<input type="date" id="staffFrom${index}" value="${range.from}"></label><label>To Date<input type="date" id="staffTo${index}" value="${range.to}"></label></div><div class="perf-actions"><button class="primary" onclick="applyStaffRange(${index})">APPLY</button><button class="soft" onclick="clearStaffRange(${index})">CLEAR</button></div><p class="perf-summary">${range.from||range.to?"Filtered period":"All dates · Overall dashboard"} · ${a.length} task(s)</p><div class="perf-counts"><div class="perf-count pending"><strong>${m.pending}</strong><span>PENDING</span></div><div class="perf-count completed"><strong>${m.completed}</strong><span>COMPLETED</span></div><div class="perf-count cancelled"><strong>${m.cancelled}</strong><span>CANCELLED</span></div><div class="perf-count issues"><strong>${issues}</strong><span>DATA ISSUES</span></div></div><div class="perf-chartrow"><div class="perf-donut" style="background:${donut}"><b>${total}</b><small>TASKS</small></div><div class="perf-legend"><div><i class="swatch" style="background:#e5a12d"></i>Pending <b>${m.pending}</b></div><div><i class="swatch" style="background:#16a77b"></i>Completed <b>${m.completed}</b></div><div><i class="swatch" style="background:#dc5571"></i>Cancelled <b>${m.cancelled}</b></div></div></div></article>`}
-function renderStaff(){document.getElementById("staffList").innerHTML=STAFF.map((s,i)=>staffPerfPanel(s,i)).join("")}
-window.applyStaffRange=i=>{let from=document.getElementById("staffFrom"+i).value,to=document.getElementById("staffTo"+i).value;if(from&&to&&from>to){alert("From Date must be on or before To Date.");return}window.staffRanges[i]={from,to};renderStaff()};
-window.clearStaffRange=i=>{window.staffRanges[i]={from:"",to:""};renderStaff()};
-function render(){overdueCheck();let a=list(),m=metrics(a),ta=a.filter(t=>t.s.some(x=>x.st==="Pending"&&x.p&&x.p.slice(0,10)===today())),tm=metrics(ta);metricCards(m,"cards");drawBars("overallChart",m);drawDonut("overallDonut","overallLegend",m);metricCards(tm,"todayCards");drawBars("todayChart",tm);drawDonut("todayDonut","todayLegend",tm);document.getElementById("todayDate").textContent=fmt(today());document.getElementById("todayTable").innerHTML=table(ta);document.getElementById("staffCardsDash").innerHTML=staffCards();renderTasks()}
-function renderTasks(){let a=list();if(user.role==="staff")a=a.filter(t=>t.s.some(s=>s.st==="Pending"&&s.p&&s.p.slice(0,10)===today()));let q=(document.getElementById("q").value||"").toLowerCase(),f=document.getElementById("filter").value;a=a.filter(t=>[t.customer,t.phone,t.req,t.staff].join(" ").toLowerCase().includes(q)&&(f==="All"||overall(t)===f));document.getElementById("taskTable").innerHTML=table(a)}
-function show(p){["dash","tasks","records","staff"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==p));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));if(p==="staff")renderStaff();if(p==="records")renderRecords()}
-function enter(email){user={...USERS[email],email};document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";document.getElementById("who").textContent=user.name+" · "+user.role;document.querySelectorAll(".adminOnly").forEach(x=>x.style.display=user.role==="staff"?"none":"");document.getElementById("staffTab").style.display=user.role==="staff"?"none":"";document.querySelector("[data-page=records]").style.display=user.role==="staff"?"":"none";document.getElementById("staffEntry").classList.toggle("hidden",user.role!=="staff");document.getElementById("staffCardsDash").parentElement.style.display=user.role==="staff"?"none":"";document.querySelector('[data-page="dash"]').click();render()}
-document.getElementById("loginForm").onsubmit=e=>{e.preventDefault();let email=document.getElementById("email").value.trim().toLowerCase();if(!USERS[email]||document.getElementById("password").value!=="demo123"){document.getElementById("err").textContent="Invalid demo login. Use a listed email and password demo123.";return}document.getElementById("err").textContent="";enter(email)};
-document.getElementById("logout").onclick=()=>{user=null;document.getElementById("app").style.display="none";document.getElementById("login").style.display="grid";document.getElementById("password").value=""};document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>show(b.dataset.page));document.getElementById("q").oninput=renderTasks;document.getElementById("filter").onchange=renderTasks;document.getElementById("refresh").onclick=render;document.getElementById("searchAll").oninput=e=>{document.getElementById("q").value=e.target.value;show("tasks");renderTasks()};
-function renderRecords(){let f=document.getElementById("recordFilter").value,a=list().filter(t=>f==="All"||overall(t)===f);document.getElementById("recordsTable").innerHTML=table(a)}document.getElementById("recordFilter").onchange=renderRecords;document.getElementById("staffEntryForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),visit=f.get("visit");tasks.unshift({id:Date.now(),customer:f.get("customer").trim(),phone:f.get("phone").trim(),interest:f.get("interest").trim(),visit,req:f.get("req").trim(),staff:user.name,email:user.email,stage:1,s:[{p:shift(visit,-2),c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"}]});save();e.target.reset();render();alert("Customer saved to your account.")};function newTask(){let opts=STAFF.map(x=>`<option value="${x[1]}">${x[0]}</option>`).join("");document.getElementById("modalBody").innerHTML=`<h2>Create customer FMS task</h2><form id="newForm"><div class="field"><label>Customer name</label><input name="customer" required></div><div class="field"><label>Contact number</label><input name="phone" required></div><div class="field"><label>Visit date</label><input name="visit" type="date" required></div><div class="field"><label>Requirement / interest</label><input name="req"></div><div class="field"><label>Assign staff</label><select name="email">${opts}</select></div><p class="notice">Stage 1 planned date is Visit Date − 2 days. Staff enter committed dates. Actual timestamp is captured when a stage is marked Done.</p><button class="primary">Save task</button> <button type="button" class="soft" onclick="closeModal()">Cancel</button></form>`;document.getElementById("modal").style.display="grid";document.getElementById("newForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),email=f.get("email"),staff=STAFF.find(x=>x[1]===email)[0],visit=f.get("visit");tasks.unshift({id:Date.now(),customer:f.get("customer"),phone:f.get("phone"),interest:f.get("req"),visit,req:f.get("req"),staff,email,stage:1,s:[{p:shift(visit,-2),c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"},{p:"",c:"",a:"",st:"Pending"}]});save();closeModal();render();show("tasks")}}
-document.getElementById("new1").onclick=document.getElementById("new2").onclick=newTask;window.closeModal=()=>document.getElementById("modal").style.display="none";
-window.openTask=id=>{let t=tasks.find(x=>x.id===id);if(!t||(user.role==="staff"&&t.email!==user.email))return;document.getElementById("modalBody").innerHTML=`<h2>${t.customer} · ${t.phone}</h2><p class="muted">Visit date: ${fmt(t.visit)} · Staff: ${t.staff}</p><p class="notice">Stage 2 planned date = Stage 1 committed date − 1 day. Stage 3 planned date = Stage 2 planned date at 9:00 AM. Selecting Done captures the actual timestamp.</p><div class="stages">${t.s.map((s,i)=>`<div class="stage"><h3>STAGE ${i+1}</h3><div class="field"><label>Planned date</label><input id="p${i}" type="date" value="${s.p?s.p.slice(0,10):""}" readonly></div><div class="field"><label>Committed date</label><input id="c${i}" type="date" value="${s.c||""}"></div><div class="field"><label>Status</label><select id="s${i}"><option ${s.st==="Pending"?"selected":""}>Pending</option><option ${s.st==="Done"?"selected":""}>Done</option><option ${s.st==="Cancelled"?"selected":""}>Cancelled</option></select></div><small class="muted">Actual timestamp: ${s.a?new Date(s.a).toLocaleString():"Not completed"}<br>Completion timing: <b>${timing(s)}</b>${i===2?" · Planned at 9:00 AM":""}</small></div>`).join("")}</div><p style="margin-top:16px"><button class="primary" onclick="saveTask(${id})">Save stage updates</button> <button class="soft" onclick="closeModal()">Close</button></p>`;document.getElementById("modal").style.display="grid"};
-window.saveTask=id=>{let t=tasks.find(x=>x.id===id);for(let i=0;i<3;i++){let s=t.s[i],status=document.getElementById("s"+i).value;s.c=document.getElementById("c"+i).value;s.st=status;if(status==="Done"&&!s.a)s.a=new Date().toISOString();if(status!=="Done")s.a="";if(i===0&&s.c)t.s[1].p=shift(s.c,-1);if(i===1&&s.c)t.s[2].p=s.c+"T09:00";if(status==="Done")t.stage=Math.min(3,i+2)}overdueCheck();save();closeModal();render()};
-save();
-</script></body></html>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f6fb;
+  color: #19324b;
+}
+header {
+  background: linear-gradient(120deg,#075985,#0284c7);
+  color: white;
+  padding: 28px 6%;
+}
+header h1 { margin: 0 0 10px; }
+header p { margin: 0; opacity: .9; }
+main { max-width: 1150px; margin: auto; padding: 25px 18px; }
+.notice {
+  background: #fff4d6;
+  color: #805b00;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 16px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #17324b12;
+}
+.card p { color: #65798d; margin: 0 0 12px; }
+.number { font-size: 30px; font-weight: bold; color: #0284c7; }
+.unit { font-size: 12px; color: #718096; }
+section { margin-top: 28px; }
+h2 { font-size: 20px; }
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #17324b12;
+}
+.chart {
+  height: 210px;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: 12px;
+  border-bottom: 1px solid #ccd9e5;
+  padding-top: 20px;
+}
+.bar-group {
+  height: 100%;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 8px;
+}
+.bar {
+  width: min(42px,85%);
+  background: linear-gradient(#38bdf8,#0369a1);
+  border-radius: 6px 6px 0 0;
+}
+.bar-group span { font-size: 12px; color: #64748b; }
+.area {
+  margin: 18px 0;
+}
+.area-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+.track {
+  height: 12px;
+  background: #e2edf5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  background: #0ea5e9;
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th,td {
+  padding: 13px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5edf4;
+}
+th { color: #075985; background: #f0f8fc; }
+footer {
+  text-align: center;
+  color: #718096;
+  padding: 25px;
+  font-size: 13px;
+}
+@media(max-width:600px) {
+  header { padding: 24px 18px; }
+  .number { font-size: 25px; }
+  .panel { padding: 14px; }
+  table { font-size: 12px; }
+  th,td { padding: 10px 5px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💧 Mumbai Water Dashboard</h1>
+  <p>Water Supply, Consumption & Distribution Analysis</p>
+</header>
+
+<main>
+  <div class="notice">
+    ⚠️ Demonstration dashboard: All figures below are
+    illustrative sample data, not official Mumbai statistics.
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <p>Daily Water Supply</p>
+      <div class="number">3,850</div>
+      <div class="unit">Million Litres / Day</div>
+    </div>
+    <div class="card">
+      <p>Daily Water Demand</p>
+      <div class="number">4,200</div>
+      <div class="unit">Million Litres / Day</div>
+    </div>
+    <div class="card">
+      <p>Water Coverage</p>
+      <div class="number">92%</div>
+      <div class="unit">Illustrative coverage</div>
+    </div>
+    <div class="card">
+      <p>Estimated Water Loss</p>
+      <div class="number">18%</div>
+      <div class="unit">Illustrative loss rate</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>📊 Monthly Water Consumption</h2>
+    <div class="panel">
+      <p class="unit">Sample consumption in million litres</p>
+      <div class="chart">
+        <div class="bar-group">
+          <div class="bar" style="height:65%"></div>
+          <span>Jan</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:72%"></div>
+          <span>Feb</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:60%"></div>
+          <span>Mar</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:80%"></div>
+          <span>Apr</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:90%"></div>
+          <span>May</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:75%"></div>
+          <span>Jun</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📍 Area-wise Water Distribution</h2>
+    <div class="panel">
+      <div class="area">
+        <div class="area-label"><span>South Mumbai</span><b>85%</b></div>
+        <div class="track"><div class="fill" style="width:85%"></div></div>
+      </div>
+      <div class="area">
+        <div class="area-label"><span>Western Suburbs</span><b>75%</b></div>
+        <div class="track"><div class="fill" style="width:75%"></div></div>
+      </div>
+      <div class="area">
+        <div class="area-label"><span>Eastern Suburbs</span><b>80%</b></div>
+        <div class="track"><div class="fill" style="width:80%"></div></div>
+      </div>
+      <div class="area">
+        <div class="area-label"><span>Central Mumbai</span><b>90%</b></div>
+        <div class="track"><div class="fill" style="width:90%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📋 Water Supply Data</h2>
+    <div class="panel" style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Supply</th>
+            <th>Demand</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>South Mumbai</td><td>850</td><td>900</td><td>Normal</td></tr>
+          <tr><td>Western Suburbs</td><td>1,200</td><td>1,400</td><td>Monitor</td></tr>
+          <tr><td>Eastern Suburbs</td><td>900</td><td>1,000</td><td>Normal</td></tr>
+          <tr><td>Central Mumbai</td><td>900</td><td>900</td><td>Normal</td></tr>
+        </tbody>
+      </table>
+      <p class="unit">All supply and demand values are illustrative ML/day.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Mumbai Water Dashboard | Created with GitHub Pages
+  <br>Educational project using sample data
+</footer>
+
+</body>
+</html>
